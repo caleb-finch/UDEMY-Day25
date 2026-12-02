@@ -12,7 +12,7 @@
 
 import pandas
 
-#data = pandas.read_csv("weather_data.csv")
+data = pandas.read_csv("weather_data.csv")
 # print(type(data))
 # print(type(data["temp"]))
 
@@ -35,16 +35,16 @@ import pandas
 # print(data.condition)
 
 #Get Data in Row
-# print(data[data.day == "Monday"])
-# print(data[data.temp == data.temp.max()])
+print(data[data.day == "Monday"])
+print(data[data.temp == data.temp.max()])
 
-# monday = data[data.day == "Monday"]
-# print(monday)
-# print(monday.temp[0])
-# monday_temp_celsius = monday.temp[0]
+monday = data[data.day == "Monday"]
+print(monday)
+print(monday.temp[0])
+monday_temp_celsius = monday.temp[0]
 
-# monday_temp_fahr = (monday_temp_celsius * (9/5)) + 32
-# print(monday_temp_fahr)
+monday_temp_fahr = (monday_temp_celsius * (9/5)) + 32
+print(monday_temp_fahr)
 
 #Create a dataframe from scratch
 
@@ -83,10 +83,19 @@ import pandas
 
             ##ANGELA'S Version##
 
-data = pandas.read_csv("Squirrel_Data.csv")
-grey_squirrels_count = len(data[data["Primary Fur Color"] == "Gray"])
-red_squirrels_count = len(data[data["Primary Fur Color"] == "Cinnamon"])
-black_squirrels_count = len(data[data["Primary Fur Color"] == "Black"])
+# data = pandas.read_csv("Squirrel_Data.csv")
+# grey_squirrels_count = len(data[data["Primary Fur Color"] == "Gray"])
+# red_squirrels_count = len(data[data["Primary Fur Color"] == "Cinnamon"])
+# black_squirrels_count = len(data[data["Primary Fur Color"] == "Black"])
+
+
+# squirrel_dict = {
+#     "Fur Colors": ["Grey", "Red", "Black"],
+#     "Count": [grey, red, black],
+# }
+
+# squirrel_df = pandas.DataFrame(squirrel_dict)
+# squirrel_df.to_csv("fur_color.csv")
 
 # print(grey_squirrels_count)
 # print(red_squirrels_count)

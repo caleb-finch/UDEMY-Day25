@@ -26,10 +26,11 @@ state_list = data.state.to_list()
 
 #input = screen.textinput(title="Guess the State", prompt="What's another state name?").title()
 input = "Montana"
-print(input)
-print(data[data.state == input])
+#print(input)
+
 Montana = data[data.state == input]
-print(Montana.state[0])
+print(Montana)
+print(Montana.state.values)
 
 
 
