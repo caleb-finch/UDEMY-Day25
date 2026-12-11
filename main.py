@@ -1,47 +1,60 @@
-import turtle
 import pandas
+import turtle
 
+data = pandas.read_csv("50_states.csv")
 screen = turtle.Screen()
 screen.title("U.S.States Game")
 image = "blank_states_img.gif"
 screen.addshape(image)
 turtle.shape(image)
 
+states = data["state"].to_list()
+correct_states = []
 
+count = 0
+game_on = True
+while game_on:
+    input = screen.textinput(
+        title=f"{count}/50) Guess the State", prompt=f"What's another state name?"
+    ).title()
 
-data = pandas.read_csv("50_states.csv")
-#print(data.state.to_list())
-state_list = data.state.to_list()
-
-def get_input():
-    input = screen.textinput(title="Guess the State", prompt="What's another state name?").title
-    return input
-
-def check_if_state(input, guessed_states_list):
-    if input in state_list:
-        if input in guessed_states_list:
-            pass
+    if input == "Exit":
+        break
+    if input in states:
+        if input in correct_states:
+            print("You already guessed that state. Please guess a different state.")
         else:
-            #SHOW STATE ON MAP
-            #ADD TO SCORE
-            guessed_states_list.append(input)
+            t = turtle.Turtle()
+            t.hideturtle()
+            t.penup()
+            state_series = data[data.state == input]
+            t.goto(int(state_series.x.item()), int(state_series.y.item()))
+            t.write(input)
+            count += 1
+            print("This is a state")
+            correct_states.append(input)
+            print(correct_states)
+
     else:
-        pass
+        print("Not a state. Please try again")
 
-    
-
-correct = 0
-guessed_states_list = []
-while correct != 50:
-    user_input = get_input()
-    check_if_state(user_input,guessed_states_list)
+    if count == 50:
+        print("You guessed all the states!")
+        game_on = False
 
 
-#HOW SHE GOT THE X, Y coord
-# def get_mouse_click_coor(x,y):
-#     print(x,y)
+unguessed_states = states
+print(f"This is all states:\n{unguessed_states}")
+print(f"This is all guessed states:\n{correct_states}")
+for state in correct_states:
+    if state in unguessed_states:
+        unguessed_states.remove(state)
+print(f"This is all unguessed states:\n{unguessed_states}")
+unguessed_dict = {
+    "State": unguessed_states,
+}
 
-# turtle.onscreenclick(get_mouse_click_coor)
+unguessed_df = pandas.DataFrame(unguessed_dict)
+unguessed_df.to_csv("unguessed_states.csv")
 
-
-turtle.mainloop()
+turtle.exitonclick()
