@@ -31,7 +31,7 @@ count = 0
 game_on = True
 while game_on:
     input = screen.textinput(
-        title=f"{count}/50) Guess the State", prompt=f"(What's another state name?"
+        title=f"{count}/50) Guess the State", prompt=f"What's another state name?"
     ).title()
     if input in states:
         if input in correct_states:
